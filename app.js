@@ -2356,7 +2356,7 @@ function renderInvest(){
           <span class="invest-change ${cls}">${arrow} ${Math.abs(rate).toFixed(1)}%</span>
         </div>
         <div class="invest-grid">
-          <div><span class="k">구입주수</span><span class="v">${investQty(shares)}주</span></div>
+          <div><span class="k">구입주수</span><input class="i-shares" type="text" inputmode="decimal" value="${shares}"></div>
           <div><span class="k">매입평단액</span><span class="v">${investMoney(sec, avg)}</span></div>
           <div><span class="k">현재가</span><input class="i-price" type="text" inputmode="decimal" value="${price}"></div>
         </div>
@@ -2368,6 +2368,13 @@ function renderInvest(){
         if(v !== price) update(ref(db, path), { price: v }).catch(er => alert('수정 실패: ' + er.message));
       };
       priceInput.onkeydown = (ev) => { if(ev.key === 'Enter') ev.target.blur(); };
+      const sharesInput = row.querySelector('.i-shares');
+      sharesInput.onblur = (ev) => {
+        const v = investParse(ev.target.value);
+        if(v > 0 && v !== shares) update(ref(db, path), { shares: v }).catch(er => alert('수정 실패: ' + er.message));
+        else ev.target.value = shares;
+      };
+      sharesInput.onkeydown = (ev) => { if(ev.key === 'Enter') ev.target.blur(); };
     }
     listEl.appendChild(row);
   });

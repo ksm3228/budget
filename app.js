@@ -1537,9 +1537,9 @@ function buildItemRow(item){
   }
 
   // 평생연금(국민연금·사학연금) 연기연금 수령 시나리오
-  if(item.type === 'expected' && item.category === '평생연금' && /국민연금|사학연금/.test(item.name || '')){
-    const isNps = (item.name || '').includes('국민연금');
-    const defRate = isNps ? 7.2 : 6;
+  if(item.type === 'expected' && item.category === '평생연금' && (item.name || '').includes('국민연금')){
+    const isNps = true;
+    const defRate = 7.2;
     const ratePct = Number(item.deferRatePct) > 0 ? Number(item.deferRatePct) : defRate;
     const base = Number(item.amount) || 0;
     const det = document.createElement('details');

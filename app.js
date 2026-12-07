@@ -2777,3 +2777,12 @@ function renderMemo(){
     try{ focusEl.setSelectionRange(caret, caret); }catch(_){}
   }
 }
+
+// 상단 고정 영역 높이를 CSS 변수로 공유 (메모장 등 화면 내 고정 헤더가 그 아래에 붙도록)
+(function(){
+  const el = document.querySelector('.app-sticky');
+  if(!el || !window.ResizeObserver) return;
+  const set = () => document.documentElement.style.setProperty('--app-sticky-h', el.offsetHeight + 'px');
+  new ResizeObserver(set).observe(el);
+  set();
+})();

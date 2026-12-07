@@ -364,8 +364,8 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 .memo-empty{ color:var(--sub); font-size:12.5px; text-align:center; padding:14px 0; }
 
 /* 상단 고정 (편집/검색) */
-.sticky-head{ position:sticky; top:0; z-index:6; background:var(--card); padding:8px 0; margin-bottom:8px; }
-.sticky-top{ position:sticky; top:0; z-index:6; background:var(--card); padding:8px 0 2px; margin-bottom:8px; }
+.sticky-head{ position:sticky; top:var(--app-sticky-h,0px); z-index:6; background:var(--card); padding:8px 0; margin-bottom:8px; }
+.sticky-top{ position:sticky; top:var(--app-sticky-h,0px); z-index:6; background:var(--card); padding:8px 0 2px; margin-bottom:8px; }
 .sticky-top .memo-name-form{ margin-bottom:6px; }
 
 /* ===== 투자내역 ===== */
@@ -476,8 +476,8 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 .card-discount-list button{ border:none; background:none; color:var(--sub); font-size:12px; cursor:pointer; }
 
 /* 상단 월 선택 + 대시보드 버튼 고정 */
-.sticky-top{ position:sticky; top:0; z-index:40; background:var(--bg); margin:0 -14px; padding:8px 14px 2px; box-shadow:0 6px 8px -8px rgba(0,0,0,0.18); }
-.sticky-top .month-nav{ padding:6px 12px; margin-bottom:8px; }
-.sticky-top .month-nav button.arrow{ width:30px; height:30px; }
-.sticky-top .dash-toggle-row{ gap:6px; margin-bottom:8px; }
-.sticky-top .dash-toggle{ padding:8px 6px; }
+.app-sticky{ position:sticky; top:0; z-index:40; background:var(--bg); margin:0 -14px; padding:8px 14px 2px; box-shadow:0 6px 8px -8px rgba(0,0,0,0.18); }
+.app-sticky .month-nav{ padding:6px 12px; margin-bottom:8px; }
+.app-sticky .month-nav button.arrow{ width:30px; height:30px; }
+.app-sticky .dash-toggle-row{ gap:6px; margin-bottom:8px; }
+.app-sticky .dash-toggle{ padding:8px 6px; }

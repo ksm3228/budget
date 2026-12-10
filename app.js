@@ -644,6 +644,7 @@ window.toggleSamsungEdit = () => {
   renderSamsungList();
 };
 
+const samsungMonthOpen = {};
 function renderSamsungList(){
   const listEl = document.getElementById('samsung-list');
   const totalEl = document.getElementById('samsung-total');
@@ -672,13 +673,20 @@ function renderSamsungList(){
   const groupMap = {};
   entries.forEach(([id, e]) => { (groupMap[monthOf(e)] = groupMap[monthOf(e)] || []).push(e); });
   const groupEls = {};
-  Object.keys(groupMap).sort().reverse().forEach(m => {
+  const sortedMonths = Object.keys(groupMap).sort().reverse();
+  sortedMonths.forEach((m, mi) => {
     const arr = groupMap[m];
     const sumA = arr.reduce((s, e) => s + (Number(e.amount) || 0), 0);
     const sumD = arr.reduce((s, e) => s + (Number(e.discount) || 0), 0);
     const g = document.createElement('div');
     g.className = 'samsung-month-group';
-    g.innerHTML = `<div class="smg-head"><b>${m === '기타' ? m : m.replace('-', '년 ') + '월'}</b><span>${arr.length}건 · ${won(sumA)}${sumD > 0 ? ` · 할인 ${won(sumD)}` : ''}</span></div>`;
+    const isOpen = samsungMonthOpen[m] !== undefined ? samsungMonthOpen[m] : mi === 0;
+    if(!isOpen) g.classList.add('collapsed');
+    g.innerHTML = `<div class="smg-head"><b><i class="smg-arrow"></i>${m === '기타' ? m : m.replace('-', '년 ') + '월'}</b><span>${arr.length}건 · ${won(sumA)}${sumD > 0 ? ` · 할인 ${won(sumD)}` : ''}</span></div>`;
+    g.querySelector('.smg-head').onclick = () => {
+      const nowCollapsed = g.classList.toggle('collapsed');
+      samsungMonthOpen[m] = !nowCollapsed;
+    };
     listEl.appendChild(g);
     groupEls[m] = g;
   });

@@ -667,6 +667,21 @@ function renderSamsungList(){
   }
 
   listEl.innerHTML = '';
+  // 월별 묶음(테두리 박스): 항목의 월 = 직접 지정한 ym → 내역 날짜 → 등록 시각 순
+  const monthOf = (e) => e.ym || (e.date && /^\d{4}-\d{2}/.test(e.date) ? e.date.slice(0, 7) : (e.ts ? `${new Date(e.ts).getFullYear()}-${pad(new Date(e.ts).getMonth()+1)}` : '기타'));
+  const groupMap = {};
+  entries.forEach(([id, e]) => { (groupMap[monthOf(e)] = groupMap[monthOf(e)] || []).push(e); });
+  const groupEls = {};
+  Object.keys(groupMap).sort().reverse().forEach(m => {
+    const arr = groupMap[m];
+    const sumA = arr.reduce((s, e) => s + (Number(e.amount) || 0), 0);
+    const sumD = arr.reduce((s, e) => s + (Number(e.discount) || 0), 0);
+    const g = document.createElement('div');
+    g.className = 'samsung-month-group';
+    g.innerHTML = `<div class="smg-head"><b>${m === '기타' ? m : m.replace('-', '년 ') + '월'}</b><span>${arr.length}건 · ${won(sumA)}${sumD > 0 ? ` · 할인 ${won(sumD)}` : ''}</span></div>`;
+    listEl.appendChild(g);
+    groupEls[m] = g;
+  });
   entries.forEach(([id, e]) => {
     const row = document.createElement('div');
     row.className = 'samsung-entry';
@@ -696,7 +711,7 @@ function renderSamsungList(){
         if(confirm('이 내역을 삭제할까요?')) remove(ref(db, `${SAMSUNG_PATH}/${id}`)).catch(er => alert('삭제 실패: '+er.message));
       };
     }
-    listEl.appendChild(row);
+    groupEls[monthOf(e)].appendChild(row);
   });
 }
 

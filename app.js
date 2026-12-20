@@ -99,6 +99,8 @@ onAuthStateChanged(auth, async (user) => {
     subscribeMonth(currentYm);
     refreshDashButtonLabel();
     startAssetInvestSync();
+    // 첫 접속 시 메모장을 첫 화면으로 (로그인 상태 변화로 다시 호출돼도 한 번만)
+    if(!initialViewShown){ initialViewShown = true; window.toggleDashboard('memo'); }
   } else {
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('app-screen').style.display = 'none';
@@ -1980,6 +1982,7 @@ function investAssetNote(sec, owner){
 
 // 로그인 후 항상 켜두는 투자내역 구독: 순금융자산 연동 표시용
 let assetInvestStarted = false;
+let initialViewShown = false;
 function startAssetInvestSync(){
   if(assetInvestStarted) return;
   assetInvestStarted = true;

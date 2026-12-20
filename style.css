@@ -497,3 +497,7 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 .ms-total{ background:var(--accent); color:#fff; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:800; }
 .ms-chip{ background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; }
 .ms-chip b{ font-weight:800; margin-left:2px; }
+.memo-row-name .mf{ display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:700; color:var(--sub); white-space:nowrap; cursor:pointer; }
+.memo-row-name .mf input{ width:16px; height:16px; margin:0; accent-color:#C4622D; }
+.memo-row.followup .memo-row-name{ box-shadow:inset 3px 0 0 #C4622D; }
+.memo-row.followup .memo-row-name .mf{ color:#C4622D; }

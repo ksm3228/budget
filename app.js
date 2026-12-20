@@ -2595,8 +2595,10 @@ function subscribeMemo(){
   });
 }
 
+// 팔로업 체크한 이름을 맨 위로, 그 안에서는 기존 순서 유지
 function memoSortedNames(){
-  return Object.entries(memoNotes).sort((x, y) => (Number(x[1].order ?? x[1].ts) || 0) - (Number(y[1].order ?? y[1].ts) || 0));
+  const ord = (p) => Number(p[1].order ?? p[1].ts) || 0;
+  return Object.entries(memoNotes).sort((x, y) => (y[1].followup ? 1 : 0) - (x[1].followup ? 1 : 0) || ord(x) - ord(y));
 }
 
 window.toggleMemoEdit = () => {
@@ -2625,9 +2627,12 @@ window.moveMemoName = (id, dir) => {
   const i = names.indexOf(id);
   const j = i + dir;
   if(i < 0 || j < 0 || j >= names.length) return;
+  // 팔로업 그룹이 다르면 이동하지 않음(그룹 안에서만 순서 변경)
+  if(!!memoNotes[names[i]].followup !== !!memoNotes[names[j]].followup) return;
   [names[i], names[j]] = [names[j], names[i]];
-  const updates = {};
-  names.forEach((nid, idx) => { updates[`${nid}/order`] = idx + 1; });
+  const oi = names[i], oj = names[j];
+  const o1 = Number(memoNotes[oi].order ?? memoNotes[oi].ts) || 0, o2 = Number(memoNotes[oj].order ?? memoNotes[oj].ts) || 0;
+  const updates = {}; updates[`${oi}/order`] = o2; updates[`${oj}/order`] = o1;
   update(ref(db, MEMO_PATH), updates).catch(er => alert('이동 실패: ' + er.message));
 };
 
@@ -2688,9 +2693,9 @@ function renderMemo(){
 
   // 상단 요약: 전체 건수 + 이름(가정)별 건수
   const sumEl = document.getElementById('memo-summary');
-  const counts = names.map(([id, n]) => ({ name: n.name || '', c: Object.keys(n.entries || {}).length }));
+  const counts = names.map(([id, n]) => ({ name: n.name || '', c: Object.keys(n.entries || {}).length, f: !!n.followup }));
   const totalCnt = counts.reduce((s, x) => s + x.c, 0);
-  sumEl.innerHTML = names.length ? `<span class="ms-total">총 ${totalCnt}건</span>` + counts.map(x => `<span class="ms-chip">${escapeHtml(x.name)} <b>${x.c}</b></span>`).join('') : '';
+  sumEl.innerHTML = names.length ? `<span class="ms-total">총 ${totalCnt}건</span>` + counts.map(x => `<span class="ms-chip">${x.f ? '✔ ' : ''}${escapeHtml(x.name)} <b>${x.c}</b></span>`).join('') : '';
 
   memoRendering = true;
   rowsEl.innerHTML = '';
@@ -2718,8 +2723,16 @@ function renderMemo(){
     const mc = document.createElement('div');
     mc.className = 'mc';
     mc.textContent = `${Object.keys(n.entries || {}).length}건`;
-    label.append(mn, mc);
+    const fu = document.createElement('label');
+    fu.className = 'mf';
+    const fuCb = document.createElement('input');
+    fuCb.type = 'checkbox';
+    fuCb.checked = !!n.followup;
+    fuCb.onchange = () => update(ref(db, `${MEMO_PATH}/${id}`), { followup: fuCb.checked }).catch(er => alert('저장 실패: ' + er.message));
+    fu.append(fuCb, document.createTextNode('팔로업'));
+    label.append(fu, mn, mc);
     nameCell.appendChild(label);
+    if(n.followup) row.classList.add('followup');
     const right = document.createElement('div');
     right.className = 'mr';
     const toggleAdd = document.createElement('button');

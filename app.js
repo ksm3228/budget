@@ -2710,6 +2710,13 @@ function renderMemo(){
 
   const pad2 = (v) => String(v).padStart(2, '0');
   names.forEach(([id, n], idx) => {
+    // 팔로업 묶음과 그 외 사이 구분선
+    if(idx > 0 && names[idx - 1][1].followup && !n.followup){
+      const sep = document.createElement('div');
+      sep.className = 'memo-followup-sep';
+      sep.textContent = '팔로업 아님';
+      rowsEl.appendChild(sep);
+    }
     const row = document.createElement('div');
     row.className = 'memo-row';
 

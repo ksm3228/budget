@@ -492,3 +492,8 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 .samsung-month-group.collapsed .samsung-entry{ display:none; }
 .samsung-month-group.collapsed{ padding-bottom:2px; }
 .samsung-month-group.collapsed .smg-head{ padding-bottom:6px; }
+.memo-summary{ display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 10px; }
+.memo-summary:empty{ display:none; }
+.ms-total{ background:var(--accent); color:#fff; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:800; }
+.ms-chip{ background:var(--accent-soft); color:var(--accent); border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700; }
+.ms-chip b{ font-weight:800; margin-left:2px; }

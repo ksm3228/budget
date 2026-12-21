@@ -2694,11 +2694,11 @@ function renderMemo(){
   const caret = focusKey ? ae.selectionStart : 0;
   let focusEl = null;
 
-  // 상단 요약: 전체 건수 + 이름(가정)별 건수
+  // 상단 요약: 전체 건수만
   const sumEl = document.getElementById('memo-summary');
   const counts = names.map(([id, n]) => ({ name: n.name || '', c: Object.keys(n.entries || {}).length, f: !!n.followup }));
   const totalCnt = counts.reduce((s, x) => s + x.c, 0);
-  sumEl.innerHTML = names.length ? `<span class="ms-total">총 ${totalCnt}건</span>` + counts.map(x => `<span class="ms-chip">${x.f ? '✔ ' : ''}${escapeHtml(x.name)} <b>${x.c}</b></span>`).join('') : '';
+  sumEl.innerHTML = names.length ? `<span class="ms-total">총 ${totalCnt}건</span>` : '';
 
   memoRendering = true;
   rowsEl.innerHTML = '';

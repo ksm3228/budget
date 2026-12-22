@@ -508,3 +508,4 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 .api-expiry-row input[type=date]{ flex:0 0 auto; width:auto; padding:6px 8px; font-size:13px; }
 .api-expiry-row #api-expiry-note{ font-weight:700; }
 .api-expiry-row .api-expiry-warn{ color:#D14B4B; }
+#api-key-name{ width:100%; padding:7px 10px; font-size:13px; box-sizing:border-box; }

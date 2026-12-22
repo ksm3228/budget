@@ -627,6 +627,7 @@ const SAMSUNG_PATH = 'budget_app/samsungCardUsage';
 let samsungEditMode = false;
 
 const API_EXPIRY_PATH = 'budget_app/apiKeyExpiry';
+const API_NAME_PATH = 'budget_app/apiKeyName';
 function renderApiExpiryNote(v){
   const note = document.getElementById('api-expiry-note');
   if(!v){ note.textContent = ''; note.className = ''; return; }
@@ -640,6 +641,14 @@ async function setupApiExpiry(){
     renderApiExpiryNote(inp.value);
     try{ await set(ref(db, API_EXPIRY_PATH), inp.value || null); }catch(e){ alert('만료일 저장 실패: ' + e.message); }
   };
+  const nameInp = document.getElementById('api-key-name');
+  nameInp.onchange = async () => {
+    try{ await set(ref(db, API_NAME_PATH), nameInp.value.trim() || null); }catch(e){ alert('키 이름 저장 실패: ' + e.message); }
+  };
+  try{
+    const ns = await get(ref(db, API_NAME_PATH));
+    nameInp.value = ns.exists() ? ns.val() : '';
+  }catch(e){}
   try{
     const s = await get(ref(db, API_EXPIRY_PATH));
     inp.value = s.exists() ? s.val() : '';

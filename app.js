@@ -626,11 +626,33 @@ const SAMSUNG_PATH = 'budget_app/samsungCardUsage';
 
 let samsungEditMode = false;
 
+const API_EXPIRY_PATH = 'budget_app/apiKeyExpiry';
+function renderApiExpiryNote(v){
+  const note = document.getElementById('api-expiry-note');
+  if(!v){ note.textContent = ''; note.className = ''; return; }
+  const days = Math.round((new Date(v + 'T00:00:00') - new Date(new Date().toDateString())) / 86400000);
+  note.textContent = days > 0 ? `D-${days}` : days === 0 ? '오늘 만료' : `만료됨 (${-days}일 지남)`;
+  note.className = days <= 14 ? 'api-expiry-warn' : '';
+}
+async function setupApiExpiry(){
+  const inp = document.getElementById('api-expiry');
+  inp.onchange = async () => {
+    renderApiExpiryNote(inp.value);
+    try{ await set(ref(db, API_EXPIRY_PATH), inp.value || null); }catch(e){ alert('만료일 저장 실패: ' + e.message); }
+  };
+  try{
+    const s = await get(ref(db, API_EXPIRY_PATH));
+    inp.value = s.exists() ? s.val() : '';
+    renderApiExpiryNote(inp.value);
+  }catch(e){}
+}
+
 function subscribeSamsungList(){
   const keyInput = document.getElementById('samsung-api-key');
   const savedKey = localStorage.getItem('anthropic_api_key');
   if(savedKey) keyInput.value = savedKey;
   keyInput.onchange = () => localStorage.setItem('anthropic_api_key', keyInput.value.trim());
+  setupApiExpiry();
 
   samsungListener = onValue(ref(db, SAMSUNG_PATH), (snap) => {
     samsungEntries = snap.exists() ? snap.val() : {};

@@ -1075,6 +1075,11 @@ function renderSamsungTrends(){
   const monthly = computeSamsungMonthly();
   document.getElementById('samsung-amount-chart').innerHTML = buildComboChartSVG(monthly);
   document.getElementById('samsung-discount-chart').innerHTML = buildDiscountChartSVG(monthly);
+  ['samsung-amount-chart','samsung-discount-chart'].forEach(id => {
+    const el = document.getElementById(id);
+    el.scrollLeft = el.scrollWidth;
+    requestAnimationFrame(() => { el.scrollLeft = el.scrollWidth; });
+  });
 }
 
 async function extractOneSamsungImage(file, apiKey){

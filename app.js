@@ -2892,13 +2892,31 @@ function renderMemo(){
   mv.addEventListener('focusout', (e) => {
     if(!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
     clearTimeout(t);
-    t = setTimeout(() => {
+    const restore = () => {
       const ae = document.activeElement;
-      if(ae && mv.contains(ae) && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return;
+      if(ae && mv.contains(ae) && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return false;
       if(savedY !== null && Math.abs(window.scrollY - savedY) > 1) window.scrollTo(0, savedY);
-      savedY = null;
-    }, 350);
+      return true;
+    };
+    requestAnimationFrame(restore);
+    t = setTimeout(() => { if(restore()) savedY = null; stopVV(); }, 600);
+    startVV(restore);
   });
+  let vvFn = null;
+  function startVV(restore){
+    stopVV();
+    if(!window.visualViewport) return;
+    vvFn = () => { restore(); };
+    window.visualViewport.addEventListener('resize', vvFn);
+    window.visualViewport.addEventListener('scroll', vvFn);
+  }
+  function stopVV(){
+    if(vvFn && window.visualViewport){
+      window.visualViewport.removeEventListener('resize', vvFn);
+      window.visualViewport.removeEventListener('scroll', vvFn);
+    }
+    vvFn = null;
+  }
 })();
 
 // 상단 고정 영역 높이를 CSS 변수로 공유 (메모장 등 화면 내 고정 헤더가 그 아래에 붙도록)

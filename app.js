@@ -2763,9 +2763,17 @@ function renderMemo(){
     const nameCell = document.createElement('div');
     nameCell.className = 'memo-row-name';
     const label = document.createElement('div');
-    const mn = document.createElement('div');
-    mn.className = 'mn';
-    mn.textContent = n.name || '';
+    const mn = document.createElement('input');
+    mn.type = 'text';
+    mn.className = 'mn mn-edit';
+    mn.value = n.name || '';
+    mn.onkeydown = (ev) => { if(ev.key === 'Enter'){ ev.preventDefault(); mn.blur(); } };
+    mn.onblur = () => {
+      const v = mn.value.trim();
+      if(!v){ mn.value = n.name || ''; return; }
+      if(v === (n.name || '')) return;
+      update(ref(db, `${MEMO_PATH}/${id}`), { name: v }).catch(er => alert('저장 실패: ' + er.message));
+    };
     const mc = document.createElement('div');
     mc.className = 'mc';
     mc.textContent = `${Object.keys(n.entries || {}).length}건`;

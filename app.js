@@ -2736,6 +2736,8 @@ function renderMemo(){
   const totalCnt = counts.reduce((s, x) => s + x.c, 0);
   sumEl.innerHTML = names.length ? `<span class="ms-total">총 ${totalCnt}건</span>` : '';
 
+  const keepY = window.scrollY;
+  rowsEl.style.minHeight = rowsEl.offsetHeight + 'px';
   memoRendering = true;
   rowsEl.innerHTML = '';
   memoRendering = false;
@@ -2744,6 +2746,7 @@ function renderMemo(){
     empty.className = 'memo-empty';
     empty.textContent = '위에서 이름을 추가하세요';
     rowsEl.appendChild(empty);
+    rowsEl.style.minHeight = '';
     return;
   }
 
@@ -2868,10 +2871,12 @@ function renderMemo(){
   });
 
   rowsEl.querySelectorAll('textarea').forEach(memoAutosize);
+  rowsEl.style.minHeight = '';
   if(focusEl){
-    focusEl.focus();
+    focusEl.focus({ preventScroll: true });
     try{ focusEl.setSelectionRange(caret, caret); }catch(_){}
   }
+  if(Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
 }
 
 // 상단 고정 영역 높이를 CSS 변수로 공유 (메모장 등 화면 내 고정 헤더가 그 아래에 붙도록)

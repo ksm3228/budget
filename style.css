@@ -511,3 +511,5 @@ header.top h1{ font-size:20px; margin:0; letter-spacing:-0.3px; }
 #api-key-name{ width:100%; padding:7px 10px; font-size:13px; box-sizing:border-box; }
 .memo-row-name input.mn-edit{ width:100%; box-sizing:border-box; border:1px solid transparent; background:transparent; padding:2px 4px; margin:0; font:inherit; font-weight:inherit; color:inherit; border-radius:6px; }
 .memo-row-name input.mn-edit:focus{ border-color:var(--sub); background:#fff; outline:none; }
+.memo-search{ margin:0 0 8px; }
+.memo-search input{ width:100%; box-sizing:border-box; padding:8px 12px; font-size:14px; border:1px solid var(--line, #E5E1DA); border-radius:10px; background:#fff; }

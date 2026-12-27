@@ -36,6 +36,8 @@ let memoListener = null;
 let investListener = null;
 let memoNotes = {};
 let memoEditMode = false;
+let memoQuery = '';
+window.setMemoQuery = (v) => { memoQuery = v || ''; renderMemo(); };
 let memoDrafts = {};
 let memoAddOpen = {};
 let memoFocusAddId = null;
@@ -2751,9 +2753,31 @@ function renderMemo(){
   }
 
   const pad2 = (v) => String(v).padStart(2, '0');
-  names.forEach(([id, n], idx) => {
+  const q = memoQuery.trim().toLowerCase();
+  let shown = names;
+  if(q){
+    shown = [];
+    names.forEach(([id, n]) => {
+      const nameHit = String(n.name || '').toLowerCase().includes(q);
+      const ents = Object.entries(n.entries || {});
+      const hit = ents.filter(([k, e]) => String(e.text || '').toLowerCase().includes(q));
+      if(nameHit) shown.push([id, n]);
+      else if(hit.length) shown.push([id, Object.assign({}, n, { entries: Object.fromEntries(hit) })]);
+    });
+    const hitCnt = shown.reduce((s, [, n]) => s + Object.keys(n.entries || {}).length, 0);
+    sumEl.innerHTML = `<span class="ms-total">검색 ${hitCnt}건</span><span class="ms-chip">총 ${totalCnt}건 중</span>`;
+    if(!shown.length){
+      const none = document.createElement('div');
+      none.className = 'memo-empty';
+      none.textContent = '검색 결과가 없어요';
+      rowsEl.appendChild(none);
+      rowsEl.style.minHeight = '';
+      return;
+    }
+  }
+  shown.forEach(([id, n], idx) => {
     // 팔로업 묶음과 그 외 사이 구분선
-    if(idx > 0 && names[idx - 1][1].followup && !n.followup){
+    if(idx > 0 && shown[idx - 1][1].followup && !n.followup){
       const sep = document.createElement('div');
       sep.className = 'memo-followup-sep';
       sep.textContent = '팔로업 아님';
@@ -2809,7 +2833,7 @@ function renderMemo(){
       };
       actions.append(
         mk('▲', '위로', () => moveMemoName(id, -1), idx === 0),
-        mk('▼', '아래로', () => moveMemoName(id, 1), idx === names.length - 1),
+        mk('▼', '아래로', () => moveMemoName(id, 1), idx === shown.length - 1),
         mk('✕', '이름 삭제', () => deleteMemoName(id))
       );
       right.appendChild(actions);

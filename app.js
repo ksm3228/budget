@@ -37,7 +37,17 @@ let investListener = null;
 let memoNotes = {};
 let memoEditMode = false;
 let memoQuery = '';
-window.setMemoQuery = (v) => { memoQuery = v || ''; renderMemo(); };
+window.setMemoQuery = (v) => {
+  memoQuery = v || '';
+  const c = document.getElementById('memo-search-clear');
+  if(c) c.style.display = memoQuery ? 'block' : 'none';
+  renderMemo();
+};
+window.clearMemoSearch = () => {
+  const i = document.getElementById('memo-search');
+  if(i){ i.value = ''; }
+  window.setMemoQuery('');
+};
 let memoDrafts = {};
 let memoAddOpen = {};
 let memoFocusAddId = null;

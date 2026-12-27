@@ -2879,6 +2879,28 @@ function renderMemo(){
   if(Math.abs(window.scrollY - keepY) > 1) window.scrollTo(0, keepY);
 }
 
+// 메모장 입력 후 키보드 완료 시 스크롤 위치 복원 (iOS에서 화면이 밀리는 현상 방지)
+(function(){
+  const mv = document.getElementById('memo-view');
+  if(!mv) return;
+  let savedY = null, t = null;
+  mv.addEventListener('focusin', (e) => {
+    if(!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+    clearTimeout(t);
+    if(savedY === null) savedY = window.scrollY;
+  });
+  mv.addEventListener('focusout', (e) => {
+    if(!/^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const ae = document.activeElement;
+      if(ae && mv.contains(ae) && /^(TEXTAREA|INPUT)$/.test(ae.tagName)) return;
+      if(savedY !== null && Math.abs(window.scrollY - savedY) > 1) window.scrollTo(0, savedY);
+      savedY = null;
+    }, 350);
+  });
+})();
+
 // 상단 고정 영역 높이를 CSS 변수로 공유 (메모장 등 화면 내 고정 헤더가 그 아래에 붙도록)
 (function(){
   const el = document.querySelector('.app-sticky');

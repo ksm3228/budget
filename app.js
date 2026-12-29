@@ -190,6 +190,39 @@ window.navMonth = (delta) => {
   subscribeMonth(currentYm);
 };
 
+let monthPickerYear = null;
+function renderMonthPicker(){
+  const el = document.getElementById('month-picker');
+  const [cy, cm] = currentYm.split('-').map(Number);
+  let html = `<div class="mp-year"><button type="button" onclick="mpYear(-1)">‹</button><span>${monthPickerYear}년</span><button type="button" onclick="mpYear(1)">›</button></div><div class="mp-grid">`;
+  for(let m = 1; m <= 12; m++){
+    const on = (monthPickerYear === cy && m === cm);
+    html += `<button type="button" class="${on ? 'on' : ''}" onclick="pickMonth(${m})">${m}월</button>`;
+  }
+  el.innerHTML = html + '</div>';
+}
+window.toggleMonthPicker = () => {
+  const el = document.getElementById('month-picker');
+  if(el.style.display !== 'none'){ el.style.display = 'none'; return; }
+  monthPickerYear = Number(currentYm.split('-')[0]);
+  renderMonthPicker();
+  el.style.display = 'block';
+};
+window.mpYear = (d) => { monthPickerYear += d; renderMonthPicker(); };
+window.pickMonth = (m) => {
+  document.getElementById('month-picker').style.display = 'none';
+  const target = `${monthPickerYear}-${String(m).padStart(2, '0')}`;
+  if(target === currentYm) return;
+  currentYm = target;
+  selectedIds.clear();
+  subscribeMonth(currentYm);
+};
+document.addEventListener('click', (e) => {
+  const el = document.getElementById('month-picker');
+  if(!el || el.style.display === 'none') return;
+  if(!e.target.closest('.month-nav')) el.style.display = 'none';
+});
+
 window.setTab = (tab) => {
   activeTab = tab;
   selectedIds.clear();

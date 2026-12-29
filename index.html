@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>가계부/메모장</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=17.2">
+<link rel="stylesheet" href="style.css?v=17.3">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
 
 <div id="app-screen">
   <header class="top">
-    <h1>가계부/메모장 <span style="font-size:11px; font-weight:600; color:var(--sub); vertical-align:middle;">v17.2</span></h1>
+    <h1>가계부/메모장 <span style="font-size:11px; font-weight:600; color:var(--sub); vertical-align:middle;">v17.3</span></h1>
     <div class="user-chip">
       <img id="user-avatar" src="">
       <button onclick="doSignOut()">로그아웃</button>
@@ -30,8 +30,9 @@
   <div class="app-sticky">
   <div class="month-nav">
     <button class="arrow" onclick="navMonth(-1)">‹</button>
-    <div class="label" id="month-label">-</div>
+    <div class="label" id="month-label" onclick="toggleMonthPicker()" style="cursor:pointer;">-</div>
     <button class="arrow" onclick="navMonth(1)">›</button>
+    <div id="month-picker" class="month-picker" style="display:none;"></div>
   </div>
 
   <div class="dash-toggle-row">
@@ -245,7 +246,7 @@
     <div class="dash-card">
       <div class="sticky-top">
         <div class="samsung-header-row">
-          <div class="dash-title">메모장 <span style="font-size:11px; font-weight:600; color:var(--sub); vertical-align:middle;">v17.2</span></div>
+          <div class="dash-title">메모장 <span style="font-size:11px; font-weight:600; color:var(--sub); vertical-align:middle;">v17.3</span></div>
           <button class="edit-toggle" id="memo-edit-btn" onclick="toggleMemoEdit()">편집</button>
         </div>
         <div class="memo-name-form">
@@ -351,6 +352,6 @@
 
 <div class="toast" id="toast"></div>
 
-<script type="module" src="app.js?v=17.2"></script>
+<script type="module" src="app.js?v=17.3"></script>
 </body>
 </html>
